@@ -196,9 +196,13 @@ function MemberNode({
       style={{ willChange: 'transform' }}
     >
       <div className="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-bio-400/30 to-moss-400/10 border border-bio-500/30">
-        <span className="font-display text-sm font-600 text-bio-200">
-          {member.name.split(' ').map((n) => n[0]).slice(0, 2).join('')}
-        </span>
+        {member.photo ? (
+          <img src={member.photo} alt={member.name} className="h-full w-full rounded-full object-cover" loading="lazy" />
+        ) : (
+          <span className="font-display text-sm font-600 text-bio-200">
+            {member.name.split(' ').map((n) => n[0]).slice(0, 2).join('')}
+          </span>
+        )}
       </div>
       <div className="mt-1.5 text-center">
         <div className="truncate text-xs font-600 text-cream">{member.name}</div>
@@ -290,9 +294,13 @@ function MobileCard({ member }: { member: TeamMember }) {
   return (
     <div className="glass rounded-3xl p-6 text-center">
       <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-gradient-to-br from-bio-400/30 to-moss-400/10 border border-bio-500/30">
-        <span className="font-display text-lg font-600 text-bio-200">
-          {member.name.split(' ').map((n) => n[0]).slice(0, 2).join('')}
-        </span>
+        {member.photo ? (
+          <img src={member.photo} alt={member.name} className="h-full w-full rounded-full object-cover" />
+        ) : (
+          <span className="font-display text-lg font-600 text-bio-200">
+            {member.name.split(' ').map((n) => n[0]).slice(0, 2).join('')}
+          </span>
+        )}
       </div>
       <div className="mt-4 font-display text-lg font-600 text-cream">{member.name}</div>
       <div className="font-mono text-xs uppercase tracking-wider text-bio-400">{member.role}</div>
@@ -337,9 +345,13 @@ function TeamGrid() {
         >
           <div className="flex items-center gap-3">
             <div className="grid h-12 w-12 place-items-center rounded-full bg-gradient-to-br from-bio-400/30 to-moss-400/10 border border-bio-500/30">
-              <span className="font-display text-sm font-600 text-bio-200">
-                {m.name.split(' ').map((n) => n[0]).slice(0, 2).join('')}
-              </span>
+              {m.photo ? (
+                <img src={m.photo} alt={m.name} className="h-full w-full rounded-full object-cover" loading="lazy" />
+              ) : (
+                <span className="font-display text-sm font-600 text-bio-200">
+                  {m.name.split(' ').map((n) => n[0]).slice(0, 2).join('')}
+                </span>
+              )}
             </div>
             <div className="min-w-0">
               <div className="truncate font-display text-sm font-600 text-cream">{m.name}</div>

@@ -3,10 +3,10 @@ import { motion, useInView } from 'framer-motion';
 import { Sprout, Cpu, Trophy, Users } from 'lucide-react';
 
 const milestones = [
-  { icon: Users, value: 1200, suffix: '+', label: 'IT Students' },
-  { icon: Trophy, value: 14, suffix: '', label: 'Annual Events' },
-  { icon: Cpu, value: 6, suffix: '', label: 'Hackathons Hosted' },
-  { icon: Sprout, value: 35, suffix: '+', label: 'Department Achievements' },
+  { icon: Users, value: 68, suffix: '', label: 'Team Members' },
+  { icon: Trophy, value: 13, suffix: '', label: 'Source Events' },
+  { icon: Cpu, value: 2, suffix: '', label: 'Flagship Competitions' },
+  { icon: Sprout, value: 3, suffix: '', label: 'Faculty Figures' },
 ];
 
 const pillars = [

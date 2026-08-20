@@ -3,73 +3,47 @@ export interface GalleryItem {
   src: string;
   alt: string;
   caption: string;
-  span: 'sm' | 'md' | 'lg' | 'xl'; // bento grid span
+  span: 'sm' | 'md' | 'lg' | 'xl';
   tag: string;
 }
 
-export const gallery: GalleryItem[] = [
-  {
-    id: 'g1',
-    src: 'https://images.pexels.com/photos/5380607/pexels-photo-5380607.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-    alt: 'Participants working on computers during a hackathon.',
-    caption: 'Code Sprint 2025 — 24 hours of building',
-    span: 'xl',
-    tag: 'Hackathon',
-  },
-  {
-    id: 'g2',
-    src: 'https://images.pexels.com/photos/17485678/pexels-photo-17485678.png?auto=compress&cs=tinysrgb&h=650&w=940',
-    alt: 'Abstract digital cube interwoven with greenery.',
-    caption: 'Eco-Tech theme reveal',
-    span: 'md',
-    tag: 'Theme',
-  },
-  {
-    id: 'g3',
-    src: 'https://images.pexels.com/photos/6804071/pexels-photo-6804071.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-    alt: 'Developers collaborating on a project.',
-    caption: 'Team collab at the dev sprints',
-    span: 'md',
-    tag: 'Technical',
-  },
-  {
-    id: 'g4',
-    src: 'https://images.pexels.com/photos/1708912/pexels-photo-1708912.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-    alt: 'Speaker presenting to an audience in an auditorium.',
-    caption: 'Keynote at ITSA mainstage',
-    span: 'lg',
-    tag: 'Mainstage',
-  },
-  {
-    id: 'g5',
-    src: 'https://images.pexels.com/photos/14146609/pexels-photo-14146609.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-    alt: 'Vibrant green light trails in motion.',
-    caption: 'Opening ceremony lights',
-    span: 'sm',
-    tag: 'Cultural',
-  },
-  {
-    id: 'g6',
-    src: 'https://images.pexels.com/photos/1181260/pexels-photo-1181260.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-    alt: 'Three women working on laptops.',
-    caption: 'Web Wizards finals',
-    span: 'md',
-    tag: 'Technical',
-  },
-  {
-    id: 'g7',
-    src: 'https://images.pexels.com/photos/25934977/pexels-photo-25934977.png?auto=compress&cs=tinysrgb&h=650&w=940',
-    alt: 'Abstract art installation with moss and futuristic design.',
-    caption: 'Sustainability installations',
-    span: 'md',
-    tag: 'Eco-Tech',
-  },
-  {
-    id: 'g8',
-    src: 'https://images.pexels.com/photos/33767780/pexels-photo-33767780.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-    alt: 'Students performing on a university stage.',
-    caption: 'Open Mic Pulse night',
-    span: 'lg',
-    tag: 'Cultural',
-  },
+const sourceImages = [
+  ['bruteforge3', 'BRUTEFORGE - Code Rush', 'Technical'],
+  ['bruteforge4', 'BRUTEFORGE - AI Innovation Forge', 'Technical'],
+  ['bruteforge1', 'BRUTEFORGE highlights', 'Technical'],
+  ['bruteforge2', 'BRUTEFORGE participants', 'Technical'],
+  ['ai-workshop', 'AI Workshop', 'Workshop'],
+  ['diya-painting', 'Diya Painting Workshop', 'Cultural'],
+  ['gate-session', 'Higher Studies Sessions & GATE Mock Exam', 'Guidance'],
+  ['ieee-drive', 'IEEE Membership Drive', 'Community'],
+  ['teachers-day', 'Teacher’s Day', 'Faculty'],
+  ['nss-school', 'NSS School Activity', 'NSS'],
+  ['nss-cleanliness', 'NSS Cleanliness Activity', 'NSS'],
+  ['techroom', 'TechRoom and Inauguration', 'Department'],
+] as const;
+
+const sourceUrls = [
+  'https://res.cloudinary.com/devyriv6o/image/upload/v1760284684/bruteforge3_d9zmfj.jpg',
+  'https://res.cloudinary.com/devyriv6o/image/upload/v1760284684/bruteforge4_imqjiy.jpg',
+  'https://res.cloudinary.com/devyriv6o/image/upload/v1760284685/bruteforge1_n1bij2.jpg',
+  'https://res.cloudinary.com/devyriv6o/image/upload/v1760284685/bruteforge2_fx1arg.jpg',
+  'https://res.cloudinary.com/devyriv6o/image/upload/v1760285804/IMG-20250721-WA0013_jrh0dn.jpg',
+  'https://res.cloudinary.com/devyriv6o/image/upload/v1760286253/IMG_20251010_162139_a0ubyf.jpg',
+  'https://res.cloudinary.com/devyriv6o/image/upload/v1760286535/Gate_exam_jz4kpg.jpg',
+  'https://res.cloudinary.com/devyriv6o/image/upload/v1760286666/IMG_20250924_164541_obldfo.jpg',
+  'https://res.cloudinary.com/devyriv6o/image/upload/v1760287639/IMG_20250908_155928_qrs2cl.jpg',
+  'https://res.cloudinary.com/devyriv6o/image/upload/v1760287768/IMG-20251006-WA0114_qpdj8o.jpg',
+  'https://res.cloudinary.com/devyriv6o/image/upload/v1760289086/IMG-20250906-WA0010_xbrmqp.jpg',
+  'https://res.cloudinary.com/devyriv6o/image/upload/v1760288331/Screenshot_2025-10-12_222823_qyl5wg.png',
 ];
+
+const spans: GalleryItem['span'][] = ['xl', 'md', 'md', 'sm', 'lg', 'md', 'md', 'sm', 'lg', 'md', 'md', 'lg'];
+
+export const gallery: GalleryItem[] = sourceImages.map(([id, caption, tag], index) => ({
+  id,
+  src: sourceUrls[index],
+  alt: caption,
+  caption,
+  span: spans[index],
+  tag,
+}));
